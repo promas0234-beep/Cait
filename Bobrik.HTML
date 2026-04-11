@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Full Page Layout</title>
+    <title>Full Height Layout</title>
     <style>
         * {
             margin: 0;
@@ -12,94 +12,113 @@
         }
 
         html, body {
+            height: 100%;
             width: 100%;
-            min-height: 100%;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
             background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
         }
 
-        .container {
-            width: 100%;
-            min-height: 100vh;
-            background-color: #fca;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        /* Верхний блок (шапка) */
-        .top-block {
-            height: 100px;
-            background-color: white;
+        /* Header */
+        .header {
+            background-color: #fff;
             border: 2px solid #e0e0e0;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            flex-shrink: 0;
         }
 
-        /* Средняя секция */
-        .middle-section {
-            flex: 1;
+        /* Main content area */
+        .main-content {
             display: flex;
+            flex: 1;
             gap: 10px;
-            min-height: 400px;
+            padding: 10px;
+            overflow: hidden;
         }
 
-        .left-column {
+        /* Left sidebar */
+        .left-sidebar {
+            background-color: #ffe5d0;
+            border: 2px solid #ffb380;
             flex: 1;
+            min-width: 150px;
+        }
+
+        /* Center column */
+        .center-column {
             display: flex;
             flex-direction: column;
             gap: 10px;
-        }
-
-        .left-top {
             flex: 1;
-            background-color: white;
-            border: 2px solid #4caf50;
-        }
-
-        .left-bottom {
-            flex: 1;
-            background-color: white;
-            border: 2px solid #4caf50;
+            min-width: 150px;
         }
 
         .center-block {
+            background-color: #ffe5d0;
+            border: 2px solid #ffb380;
             flex: 1;
-            background-color: white;
-            border: 2px solid #2196f3;
         }
 
-        .right-block {
+        /* Right sidebar */
+        .right-sidebar {
+            background-color: #ffe5d0;
+            border: 2px solid #ffb380;
             flex: 1;
-            background-color: white;
-            border: 2px solid #ff9800;
+            min-width: 150px;
         }
 
-        /* Нижний блок (подвал) */
-        .bottom-block {
-            height: 100px;
-            background-color: white;
+        /* Footer */
+        .footer {
+            background-color: #fff;
             border: 2px solid #e0e0e0;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Optional: Add some text for demonstration */
+        .block-label {
+            padding: 10px;
+            color: #666;
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Шапка -->
-        <div class="top-block"></div>
-        
-        <!-- Основной контент -->
-        <div class="middle-section">
-            <div class="left-column">
-                <div class="left-top"></div>
-                <div class="left-bottom"></div>
+    <header class="header">
+        <div class="block-label">13</div>
+    </header>
+
+    <main class="main-content">
+        <aside class="left-sidebar">
+            <div class="block-label">Left Block</div>
+        </aside>
+
+        <div class="center-column">
+            <div class="center-block">
+                <div class="block-label">Top Center</div>
             </div>
-            
-            <div class="center-block"></div>
-            
-            <div class="right-block"></div>
+            <div class="center-block">
+                <div class="block-label">Middle Center</div>
+            </div>
+            <div class="center-block">
+                <div class="block-label">Bottom Center</div>
+            </div>
         </div>
-        
-        <!-- Подвал -->
-        <div class="bottom-block"></div>
-    </div>
+
+        <aside class="right-sidebar">
+            <div class="block-label">Right Block</div>
+        </aside>
+    </main>
+
+    <footer class="footer">
+        <div class="block-label">Footer</div>
+    </footer>
 </body>
 </html>
