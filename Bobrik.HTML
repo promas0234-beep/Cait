@@ -3,46 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Layout</title>
+    <title>Full Screen Layout</title>
     <style>
+        /* 1. Убираем отступы у браузера по умолчанию */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            background-color: #f5f5f5;
+        /* 2. Растягиваем html и body на 100% высоты и ширины */
+        html, body {
+            height: 100%;
+            width: 100%;
         }
 
-        .container {
-            width: 100%;
-            max-width: 600px;
-            height: 800px;
-            background-color: #fca;
-            padding: 10px;
+        /* 3. Делаем сам экран "оранжевой рамкой" */
+        body {
+            /* Фон теперь оранжевый (цвет рамки) */
+            background-color: #fca; 
+            
+            /* Используем flex для вертикального построения */
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            
+            /* Отступ внутри экрана будет создавать эффект "толстой рамки" */
+            padding: 15px; 
+            
+            /* Чтобы контент не вылезал за пределы padding */
+            box-sizing: border-box; 
+            
+            /* Расстояние между блоками */
+            gap: 15px; 
         }
 
         /* Верхний блок */
         .top-block {
-            flex: 0 0 15%;
+            height: 15%; /* Фиксированная высота или flex: 0 0 15% */
             background-color: white;
-            border: 2px solid #e0e0e0; /* Нежный контур или без него */
+            border: 2px solid #e0e0e0;
         }
 
         /* Средняя секция */
         .middle-section {
-            flex: 1;
+            flex: 1; /* Занимает всё свободное место */
             display: flex;
-            gap: 10px;
+            gap: 15px; /* Расстояние между колонками */
         }
 
         /* Левая колонка (два блока) - Зеленый */
@@ -50,7 +56,7 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 15px;
         }
 
         .left-top {
@@ -81,31 +87,31 @@
 
         /* Нижний блок */
         .bottom-block {
-            flex: 0 0 15%;
+            height: 15%;
             background-color: white;
             border: 2px solid #e0e0e0;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="top-block"></div>
-        
-        <div class="middle-section">
-            <!-- Левая часть (Зеленая обводка) -->
-            <div class="left-column">
-                <div class="left-top"></div>
-                <div class="left-bottom"></div>
-            </div>
-            
-            <!-- Центр (Синяя обводка) -->
-            <div class="center-block"></div>
-            
-            <!-- Право (Оранжевая обводка) -->
-            <div class="right-block"></div>
+    <!-- Убрали лишний div.container, теперь body сам является контейнером -->
+    
+    <div class="top-block"></div>
+    
+    <div class="middle-section">
+        <!-- Левая часть (Зеленая обводка) -->
+        <div class="left-column">
+            <div class="left-top"></div>
+            <div class="left-bottom"></div>
         </div>
         
-        <div class="bottom-block"></div>
+        <!-- Центр (Синяя обводка) -->
+        <div class="center-block"></div>
+        
+        <!-- Право (Оранжевая обводка) -->
+        <div class="right-block"></div>
     </div>
+    
+    <div class="bottom-block"></div>
 </body>
 </html>
