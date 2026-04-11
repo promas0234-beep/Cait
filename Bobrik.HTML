@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Full Height Layout</title>
+    <title>Layout</title>
     <style>
         * {
             margin: 0;
@@ -11,165 +11,101 @@
             box-sizing: border-box;
         }
 
-        html, body {
-            height: 100%;
-            width: 100%;
-        }
-
         body {
-            display: flex;
-            flex-direction: column;
             min-height: 100vh;
-            background-color: #f5f5f5;
-            font-family: Arial, sans-serif;
-        }
-
-        /* Header */
-        .header {
-            background-color: #fff;
-            border: 2px solid #ffb380;
-            padding: 20px;
-            font-size: 24px;
-            font-weight: bold;
-            flex-shrink: 0;
-        }
-
-        /* Main content - 3 columns */
-        .main-content {
             display: flex;
-            flex: 1;
-            gap: 10px;
-            padding: 10px;
-            min-height: 0;
-        }
-
-        .left-sidebar {
-            background-color: #ffe5d0;
-            border: 2px solid #ffb380;
-            flex: 1;
-            min-width: 150px;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 18px;
-            color: #666;
+            align-items: center;
+            padding: 20px;
+            background-color: #f5f5f5;
         }
 
-        .center-column {
+        .container {
+            width: 100%;
+            max-width: 600px;
+            height: 800px;
+            background-color: #fca;
+            padding: 10px;
             display: flex;
             flex-direction: column;
             gap: 10px;
-            flex: 1;
-            min-width: 150px;
         }
 
-        .top-center {
-            background-color: #ffe5d0;
-            border: 2px solid #ffb380;
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            color: #666;
+        /* Верхний блок */
+        .top-block {
+            flex: 0 0 15%;
+            background-color: white;
+            border: 2px solid #e0e0e0; /* Нежный контур или без него */
         }
 
-        .bottom-center {
-            background-color: #ffe5d0;
-            border: 2px solid #ffb380;
+        /* Средняя секция */
+        .middle-section {
             flex: 1;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            color: #666;
+            gap: 10px;
         }
 
-        .right-sidebar {
-            background-color: #ffe5d0;
-            border: 2px solid #ffb380;
+        /* Левая колонка (два блока) - Зеленый */
+        .left-column {
             flex: 1;
-            min-width: 150px;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            color: #666;
+            flex-direction: column;
+            gap: 10px;
         }
 
-        /* Footer */
-        .footer {
-            background-color: #fff;
-            border: 2px solid #ffb380;
-            padding: 20px;
-            flex-shrink: 0;
-            text-align: center;
-            font-size: 18px;
-            color: #666;
+        .left-top {
+            flex: 1;
+            background-color: white;
+            border: 2px solid #4caf50; /* Зеленый */
         }
 
-        /* Extra content to enable scrolling */
-        .scroll-content {
-            padding: 20px;
-            line-height: 1.6;
-            color: #555;
+        .left-bottom {
+            flex: 1;
+            background-color: white;
+            border: 2px solid #4caf50; /* Зеленый */
         }
 
-        .scroll-content h2 {
-            margin-bottom: 10px;
-            color: #333;
+        /* Центральный блок - Синий */
+        .center-block {
+            flex: 1;
+            background-color: white;
+            border: 2px solid #2196f3; /* Синий */
         }
 
-        .scroll-content p {
-            margin-bottom: 15px;
+        /* Правый блок - Оранжевый */
+        .right-block {
+            flex: 1;
+            background-color: white;
+            border: 2px solid #ff9800; /* Оранжевый */
+        }
+
+        /* Нижний блок */
+        .bottom-block {
+            flex: 0 0 15%;
+            background-color: white;
+            border: 2px solid #e0e0e0;
         }
     </style>
 </head>
 <body>
-    <!-- Header with "13" -->
-    <header class="header">
-        13
-    </header>
-
-    <!-- Main content area -->
-    <main class="main-content">
-        <!-- Left block -->
-        <div class="left-sidebar">
-            Left
-        </div>
-
-        <!-- Center column with top and bottom blocks -->
-        <div class="center-column">
-            <div class="top-center">
-                Top Center
+    <div class="container">
+        <div class="top-block"></div>
+        
+        <div class="middle-section">
+            <!-- Левая часть (Зеленая обводка) -->
+            <div class="left-column">
+                <div class="left-top"></div>
+                <div class="left-bottom"></div>
             </div>
-            <div class="bottom-center">
-                Bottom Center
-            </div>
+            
+            <!-- Центр (Синяя обводка) -->
+            <div class="center-block"></div>
+            
+            <!-- Право (Оранжевая обводка) -->
+            <div class="right-block"></div>
         </div>
-
-        <!-- Right block -->
-        <div class="right-sidebar">
-            Right
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        Footer
-    </footer>
-
-    <!-- Extra content to make page scrollable -->
-    <div class="scroll-content">
-        <h2>Additional Content for Scrolling</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        
+        <div class="bottom-block"></div>
     </div>
 </body>
 </html>
