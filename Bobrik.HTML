@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Full Screen Layout</title>
+    <title>Full Page Layout</title>
     <style>
         * {
             margin: 0;
@@ -19,7 +19,7 @@
 
         .container {
             width: 100%;
-            min-height: 100vh; /* Минимальная высота - весь экран */
+            min-height: 100vh;
             background-color: #fca;
             padding: 10px;
             display: flex;
@@ -27,15 +27,19 @@
             gap: 10px;
         }
 
+        /* Верхний блок (шапка) */
         .top-block {
-            flex: 0 0 15%;
+            height: 100px;
             background-color: white;
+            border: 2px solid #e0e0e0;
         }
 
+        /* Средняя секция */
         .middle-section {
             flex: 1;
             display: flex;
             gap: 10px;
+            min-height: 400px;
         }
 
         .left-column {
@@ -69,16 +73,20 @@
             border: 2px solid #ff9800;
         }
 
+        /* Нижний блок (подвал) */
         .bottom-block {
-            flex: 0 0 15%;
+            height: 100px;
             background-color: white;
+            border: 2px solid #e0e0e0;
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- Шапка -->
         <div class="top-block"></div>
         
+        <!-- Основной контент -->
         <div class="middle-section">
             <div class="left-column">
                 <div class="left-top"></div>
@@ -90,6 +98,7 @@
             <div class="right-block"></div>
         </div>
         
+        <!-- Подвал -->
         <div class="bottom-block"></div>
     </div>
 </body>
