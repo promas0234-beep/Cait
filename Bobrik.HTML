@@ -3,51 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bobrik</title>
+    <title>Layout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            height: 800px;
+            background-color: #fca;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Верхний блок */
+        .top-block {
+            flex: 0 0 15%;
+            background-color: white;
+            border: 2px solid #e0e0e0; /* Нежный контур или без него */
+        }
+
+        /* Средняя секция */
+        .middle-section {
+            flex: 1;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Левая колонка (два блока) - Зеленый */
+        .left-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .left-top {
+            flex: 1;
+            background-color: white;
+            border: 2px solid #4caf50; /* Зеленый */
+        }
+
+        .left-bottom {
+            flex: 1;
+            background-color: white;
+            border: 2px solid #4caf50; /* Зеленый */
+        }
+
+        /* Центральный блок - Синий */
+        .center-block {
+            flex: 1;
+            background-color: white;
+            border: 2px solid #2196f3; /* Синий */
+        }
+
+        /* Правый блок - Оранжевый */
+        .right-block {
+            flex: 1;
+            background-color: white;
+            border: 2px solid #ff9800; /* Оранжевый */
+        }
+
+        /* Нижний блок */
+        .bottom-block {
+            flex: 0 0 15%;
+            background-color: white;
+            border: 2px solid #e0e0e0;
+        }
+    </style>
 </head>
 <body>
-<h1><FONT SIZE=20 FACE=ARIAL COLOR=Black><B><center>Практическая работа №1, 2 семетсра</center></B></FONT></h1>
-
-<P><FONT SIZE=14 FACE=ARIAL COLOR=Black> Выполнил студент группы ИСП-208 Бобрик Павел </FONT></P>
-<P><FONT SIZE=10 FACE=ARIAL COLOR=Black>Задание 1. Создайте Web-страницу, в которой должны присутствовать цветной текст, список, 
-рисунок, таблица, используя стандартную программу Блокнот или Notepad++, используя примеры приведенной ниже таблицы. 
-</FONT></P>
-<P><FONT SIZE=8 FACE=ARIAL COLOR=Black>1. Цветной текст</FONT> 
-<P><FONT SIZE=5 FACE=ARIAL COLOR=orange>Ма</FONT><FONT SIZE=5 FACE=ARIAL COLOR=red>ши</FONT><FONT SIZE=5 FACE=ARIAL COLOR=Blue>на</FONT></P>
-<P><FONT SIZE=10 FACE=ARIAL COLOR=Black>2. Создать список</FONT></P>
-<ol>
-    <P><FONT SIZE=8 FACE=ARIAL COLOR=Black>Дни недели</FONT></P>
-    <FONT SIZE=6 FACE=ARIAL COLOR=Black><li>Понедельник</li>
-    <li>Вторник</li>
-    <li>среда</li>
-    <li>четверг</li>
-    <li>пятница</li>
-    <li>суббота</li>
-    <li>Воскресенье</li></FONT>
-</ol>
-<p><FONT SIZE=10 FACE=ARIAL COLOR=Black> 3. Вставить картинку </FONT></p>
-<IMG SRC=Kartinka.gif width=700>
-<p><FONT SIZE=10 FACE=ARIAL COLOR=Black> 4. Сделать таблицу</FONT></p>
-<table cellspacing="1"Border>
-
-    <caption><FONT SIZE=10 FACE=ARIAL COLOR=Black> Дни недели </FONT></caption>
-    
-    <tr>
-        <td><FONT SIZE=6 FACE=ARIAL COLOR=Black> понедельник </FONT></td>
-        <td><FONT SIZE=6 FACE=ARIAL COLOR=Black>Вторник</FONT></td>
-        <td><FONT SIZE=6 FACE=ARIAL COLOR=Black>Среда</FONT></td>
-    </tr>
-    <tr>
-        <td><FONT SIZE=6 FACE=ARIAL COLOR=Black>Четверг</FONT></td>
-        <td><FONT SIZE=6 FACE=ARIAL COLOR=Black>пятница</FONT></td>
-        <td><FONT SIZE=6 FACE=ARIAL COLOR=Black>суббота</FONT></td>
-    </tr>
-    <tr>
-        <td><FONT SIZE=6 FACE=ARIAL COLOR=Black>Воскресенье</FONT></td>
+    <div class="container">
+        <div class="top-block"></div>
         
-        <td>-</td>
-        <td>-</td>
-    </tr>
-</table>
+        <div class="middle-section">
+            <!-- Левая часть (Зеленая обводка) -->
+            <div class="left-column">
+                <div class="left-top"></div>
+                <div class="left-bottom"></div>
+            </div>
+            
+            <!-- Центр (Синяя обводка) -->
+            <div class="center-block"></div>
+            
+            <!-- Право (Оранжевая обводка) -->
+            <div class="right-block"></div>
+        </div>
+        
+        <div class="bottom-block"></div>
+    </div>
 </body>
 </html>
